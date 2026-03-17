@@ -3112,3 +3112,25 @@ function toId() {
 	});
 
 }).call(this, jQuery);
+
+// Theme Toggle - Added by Kshipra Sharma
+function toggleTheme() {
+    var body = document.body;
+    var button = document.getElementById('theme-toggle');
+    
+    if (body.classList.contains('dark')) {
+        body.classList.remove('dark');
+        button.textContent = '🌙 Dark Mode';
+        localStorage.setItem('theme', 'light');
+    } else {
+        body.classList.add('dark');
+        button.textContent = '☀️ Light Mode';
+        localStorage.setItem('theme', 'dark');
+    }
+}
+
+// Remember theme when page reloads
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
+    document.getElementById('theme-toggle').textContent = '☀️ Light Mode';
+}
